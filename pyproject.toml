@@ -32,6 +32,9 @@ dev = [
     "ruff>=0.4",
     "mypy>=1.10",
     "streamlit>=1.33,<2.0",
+    "matplotlib>=3.8,<4.0",
+    "numpy>=1.26",
+    "pillow>=10.0",
 ]
 
 [tool.setuptools.packages.find]

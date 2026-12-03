@@ -10,3 +10,13 @@ mypy>=1.10,<2.0
 
 # Streamlit approver + demo apps (ui/) and their AppTest unit tests.
 streamlit>=1.33,<2.0
+
+# Charts and diagrams: assets/make_architecture.py, scripts/render_*.py,
+# scripts/build_day18_artifacts.py and benchmarks/*_chart.py.
+matplotlib>=3.8,<4.0
+numpy>=1.26
+pillow>=10.0
+
+# Optional, install only for the matching benchmark:
+#   pip install locust     # benchmarks/load_test.py
+#   pip install datasets   # benchmarks/data/build_dataset.py (MultiWOZ download)
