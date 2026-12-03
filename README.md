@@ -87,7 +87,7 @@ Source: [`results/takehome_scorecard.md`](results/takehome_scorecard.md)
 | Layer | Technology |
 |---|---|
 | Services | `context_engine` · `orchestrator` · shared `contracts` |
-| Store | Postgres (Alembic migrations) · Redis |
+| Store | Postgres (plain SQL migrations via `scripts/migrate.py`) · Redis |
 | API | FastAPI |
 | UI | Streamlit approver app |
 | Observability | OpenTelemetry shims · structured audit log |
@@ -99,7 +99,8 @@ Source: [`results/takehome_scorecard.md`](results/takehome_scorecard.md)
 ## Running locally
 
 ```bash
-docker-compose up                    # Postgres + Redis + both services
+pip install -r requirements-dev.txt  # runtime + test, UI and chart dependencies
+docker compose up                    # Postgres + Redis + both services
 pytest
 ./scripts/run_takehome_evals.sh      # external evaluators
 streamlit run ui/approver_app.py     # approver dashboard
