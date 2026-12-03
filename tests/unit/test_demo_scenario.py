@@ -19,7 +19,13 @@ load-bearing logic lives in `build_scenario_state` + the `JANE_TIMELINE`
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
+
+# Absolute path: newer Streamlit resolves a relative AppTest path against the
+# calling test file, not the working directory.
+_UI_DIR = Path(__file__).resolve().parents[2] / "ui"
 
 from ui.demo_scenario import (
     JANE_PAYSTUB_EVENT_ID,
@@ -151,7 +157,7 @@ def test_timeline_action_ids_stamped_after_build() -> None:
 def test_demo_scenario_page_boots_clean() -> None:
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file("ui/demo_scenario_app.py")
+    at = AppTest.from_file(str(_UI_DIR / "demo_scenario_app.py"))
     at.run(timeout=30)
     assert not at.exception, [str(e.value) for e in at.exception]
     # The title renders the Jane's-mortgage-journey page name.
@@ -161,7 +167,7 @@ def test_demo_scenario_page_boots_clean() -> None:
 def test_demo_scenario_page_slider_advances_timeline() -> None:
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file("ui/demo_scenario_app.py")
+    at = AppTest.from_file(str(_UI_DIR / "demo_scenario_app.py"))
     at.run(timeout=30)
     # Move the slider to the last step and re-run.
     sliders = at.sidebar.slider

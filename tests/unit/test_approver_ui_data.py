@@ -30,7 +30,13 @@ What we cover here:
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
+
+# Absolute path: newer Streamlit resolves a relative AppTest path against the
+# calling test file, not the working directory.
+_UI_DIR = Path(__file__).resolve().parents[2] / "ui"
 
 from ui.approver_data import (
     ApproverActionError,
@@ -354,7 +360,7 @@ def test_recent_audit_tenant_scoped() -> None:
 def test_approver_app_boots_clean_without_seed() -> None:
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file("ui/approver_app.py")
+    at = AppTest.from_file(str(_UI_DIR / "approver_app.py"))
     at.run(timeout=30)
     assert not at.exception, [str(e.value) for e in at.exception]
     # No tenants yet → info message + disabled selectbox.
@@ -364,7 +370,7 @@ def test_approver_app_boots_clean_without_seed() -> None:
 def test_approver_app_renders_pending_after_seed() -> None:
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file("ui/approver_app.py")
+    at = AppTest.from_file(str(_UI_DIR / "approver_app.py"))
     at.run(timeout=30)
     assert not at.exception, [str(e.value) for e in at.exception]
     # Click "Seed demo data" — Streamlit re-runs the script and the
