@@ -19,6 +19,9 @@ dependencies = [
     "redis>=5.0,<7.0",
     "anthropic>=0.40,<1.0",
     "openai>=1.40,<2.0",
+    "opentelemetry-api>=1.27,<2.0",
+    "opentelemetry-sdk>=1.27,<2.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.27,<2.0",
 ]
 
 [project.optional-dependencies]
